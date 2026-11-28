@@ -4,6 +4,7 @@ let
     names = [ "FiraCode Nerd Font Mono" ];
     size = 18.0;
   };
+  kimi-code = pkgs.callPackage ./kimi-code.nix { };
 in
 {
   home.username = "robin";
@@ -11,7 +12,7 @@ in
   home.stateVersion = "22.05";
   programs.home-manager.enable = true;
 
-  home.packages = with pkgs; [ neovim lsd fzf btop powerline-go zsh-autosuggestions tree which pulseaudioFull
+  home.packages = with pkgs; [ kimi-code neovim lsd fzf btop powerline-go zsh-autosuggestions tree which pulseaudioFull
                                naps2 libreoffice vlc mpv ranger nomacs ripgrep
                                difftastic wl-clipboard wallutils networkmanagerapplet
   ];
