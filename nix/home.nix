@@ -12,9 +12,8 @@ in
   programs.home-manager.enable = true;
 
   home.packages = with pkgs; [ neovim lsd fzf btop powerline-go zsh-autosuggestions tree which pulseaudioFull
-                               bitwarden bitwarden-cli naps2 silver-searcher
-                               libreoffice encfs vlc mpv ranger nomacs difftastic wl-clipboard wallutils
-                               networkmanagerapplet
+                               naps2 libreoffice vlc mpv ranger nomacs ripgrep
+                               difftastic wl-clipboard wallutils networkmanagerapplet
   ];
 
   programs.kitty = {
@@ -169,10 +168,10 @@ in
 
   programs.git = {
     enable = true;
-    userName = "robin";
-    userEmail = "***@gmail.com";
     ignores = [ "rl-notes*" "*.swp" ];
-    extraConfig = {
+    settings = {
+      user.name = "robin";
+      user.email = "***@gmail.com";
       init = {
         defaultBranch = "main";
         core.editor = "nvim";
