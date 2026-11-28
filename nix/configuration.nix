@@ -13,7 +13,8 @@
 
   # Bootloader.
   boot.kernelParams = [ "mds=off" "tsx_async_abort=off" "nosmt=force" "rfkill.default_state=1" ];
-  boot.kernelModules = [ "nouveau" "btusb" ];
+  boot.kernelModules = [ "btusb" ];
+  boot.blacklistedKernelModules = [ "nouveau" ];
   boot.extraModprobeConfig = ''
     options bluetooth disable_ertm=1
     options btusb reset=Y enable_autosuspend=N
