@@ -117,9 +117,9 @@
   hardware.sane.extraBackends = [ pkgs.sane-airscan ];
   services.avahi.enable = true;
   services.avahi.nssmdns4 = true;
-  services.avahi.publish.enable = true;
-  services.avahi.publish.addresses = true;
-  services.avahi.publish.userServices = true;
+  services.avahi.settings.publish."disable-publishing" = false;
+  services.avahi.settings.publish.publish-addresses = true;
+  services.avahi.settings.publish.disable-user-service-publishing = false;
 
   # Enable sound with pipewire.
   services.pulseaudio.enable = false;
